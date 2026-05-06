@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Railway Component Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 15px;
+            width: 350px;
+            margin: auto;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .status {
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .good {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .damaged {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .alert-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: orange;
+            color: black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🚆 Track Component Monitoring System</h1>
+
+<div class="card">
+    <p><b>Component ID:</b> <span id="id"></span></p>
+    <p><b>Type:</b> <span id="type"></span></p>
+    <p><b>Manufacturer:</b> <span id="man"></span></p>
+    <p><b>Location:</b> <span id="loc"></span></p>
+
+    <div id="statusBox" class="status"></div>
+
+    <p><b>AI Prediction:</b> <span id="predict"></span></p>
+
+    <div id="alertBox" class="alert-box" style="display:none;"></div>
+</div>
+
+<script>
+const data = {
+    "RC001": {type:"Rail Clip", man:"ABC Ltd", loc:"Section A", status:"Good", predict:"Maintenance in 30 days"},
+    "RC002": {type:"Bolt", man:"XYZ Ltd", loc:"Section B", status:"Damaged", predict:"Replace Immediately"},
+    "RC003": {type:"Fishplate", man:"DEF Corp", loc:"Section C", status:"Good", predict:"Safe"}
+};
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+if(data[id]){
+    document.getElementById("id").innerText = id;
+    document.getElementById("type").innerText = data[id].type;
+    document.getElementById("man").innerText = data[id].man;
+    document.getElementById("loc").innerText = data[id].loc;
+    document.getElementById("predict").innerText = data[id].predict;
+
+    let statusBox = document.getElementById("statusBox");
+
+    if(data[id].status === "Good"){
+        statusBox.innerText = "Status: GOOD ✅";
+        statusBox.classList.add("good");
+    } else {
+        statusBox.innerText = "Status: DAMAGED ❌";
+        statusBox.classList.add("damaged");
+
+        document.getElementById("alertBox").style.display = "block";
+        document.getElementById("alertBox").innerText = "⚠️ Alert: Immediate maintenance required!";
+    }
+
+} else {
+    document.body.innerHTML = "<h2>Component not found</h2>";
+}
+</script>
+
+</body>
+</html>
